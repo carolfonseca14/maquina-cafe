@@ -1,4 +1,4 @@
-﻿"""Rotas da API utilizadas pelo cliente."""
+"""Rotas da API utilizadas pelo cliente."""
 
 from fastapi import APIRouter, Depends
 

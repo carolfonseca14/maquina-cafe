@@ -1,4 +1,4 @@
-﻿"""Configurações da aplicação."""
+"""Configurações da aplicação."""
 import os
 from dotenv import load_dotenv
 

@@ -1,4 +1,4 @@
-﻿"""Enums e funções puras do domínio."""
+"""Enums e funções puras do domínio."""
 from enum import Enum
 from app import config
 

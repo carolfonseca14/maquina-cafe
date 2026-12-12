@@ -1,4 +1,4 @@
-﻿"""Schemas de entrada e resposta das rotas do cliente."""
+"""Schemas de entrada e resposta das rotas do cliente."""
 
 from pydantic import BaseModel, Field
 

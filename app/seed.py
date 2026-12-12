@@ -1,4 +1,4 @@
-﻿"""Popula o banco na primeira execução."""
+"""Popula o banco na primeira execução."""
 from app.dominio import EstadoMaquina
 from app.models import Maquina, Produto, Reservatorio
 

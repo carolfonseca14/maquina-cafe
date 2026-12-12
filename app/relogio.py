@@ -1,4 +1,4 @@
-﻿"""Relógio da aplicação, substituível nos testes."""
+"""Relógio da aplicação, substituível nos testes."""
 from datetime import datetime
 
 def agora() -> datetime:

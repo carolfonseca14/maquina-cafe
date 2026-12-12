@@ -1,4 +1,4 @@
-﻿"""Regras de negocio para criacao, consulta e cancelamento de pedidos."""
+"""Regras de negocio para criacao, consulta e cancelamento de pedidos."""
 
 from datetime import timedelta
 

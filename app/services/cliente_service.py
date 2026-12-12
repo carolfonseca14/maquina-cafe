@@ -1,4 +1,4 @@
-﻿"""Servicos de consulta do cliente, credito e troco."""
+"""Servicos de consulta do cliente, credito e troco."""
 from app import config
 from app.dominio import (
     EstadoMaquina,

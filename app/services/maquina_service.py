@@ -1,4 +1,4 @@
-﻿"""Regras compartilhadas sobre o estado da máquina."""
+"""Regras compartilhadas sobre o estado da máquina."""
 from app import config, relogio
 from app.dominio import EstadoMaquina, StatusPedido
 from app.models import Maquina

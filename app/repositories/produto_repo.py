@@ -1,4 +1,4 @@
-﻿"""Acesso a dados de produtos."""
+"""Acesso a dados de produtos."""
 from sqlalchemy import select
 from app.models import Produto
 
