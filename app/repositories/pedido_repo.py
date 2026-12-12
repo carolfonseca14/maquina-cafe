@@ -1,4 +1,4 @@
-﻿"""Acesso a dados de pedidos."""
+"""Acesso a dados de pedidos."""
 from datetime import datetime
 from sqlalchemy import select
 from app.dominio import StatusPedido

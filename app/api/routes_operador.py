@@ -1,4 +1,4 @@
-﻿"""Rotas HTTP do operador."""
+"""Rotas HTTP do operador."""
 from datetime import date
 from fastapi import APIRouter, Depends
 from app.api.deps import exigir_operador

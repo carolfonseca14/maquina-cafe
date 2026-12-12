@@ -1,4 +1,4 @@
-﻿"""Conexão com o banco SQLite e fábrica de sessões."""
+"""Conexão com o banco SQLite e fábrica de sessões."""
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from app import config

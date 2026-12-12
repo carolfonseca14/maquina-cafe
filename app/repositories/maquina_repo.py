@@ -1,4 +1,4 @@
-﻿"""Acesso a dados do estado da máquina."""
+"""Acesso a dados do estado da máquina."""
 from app.models import Maquina
 
 class MaquinaRepository:

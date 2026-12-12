@@ -1,4 +1,4 @@
-﻿"""Acesso a dados dos reservatórios."""
+"""Acesso a dados dos reservatórios."""
 from sqlalchemy import select
 from app.models import Reservatorio
 

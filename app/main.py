@@ -1,4 +1,4 @@
-﻿"""Ponto de entrada da API."""
+"""Ponto de entrada da API."""
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from app import models  # noqa: F401
