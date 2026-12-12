@@ -1,38 +1,50 @@
 ﻿"""Schemas de entrada e resposta das rotas do cliente."""
-from pydantic import BaseModel, ConfigDict, Field
+
+from pydantic import BaseModel, Field
 
 
 class ProdutoResposta(BaseModel):
-    """Dados de um produto exibido no cardapio."""
-    model_config = ConfigDict(populate_by_name=True)
-
     id: int
     nome: str
     preco: float
-    tempo_preparo: int = Field(alias="tempoPreparo")
+    tempoPreparo: int
     disponivel: bool
 
 
 class StatusResposta(BaseModel):
-    """Situacao atual da maquina."""
-    model_config = ConfigDict(populate_by_name=True)
-
     estado: str
     credito: float
-    preparos_desde_limpeza: int = Field(alias="preparosDesdeLimpeza")
+    preparosDesdeLimpeza: int
 
 
 class CreditoEntrada(BaseModel):
-    """Valor de dinheiro inserido pelo cliente."""
     valor: float
 
 
 class CreditoResposta(BaseModel):
-    """Saldo de credito depois da operacao."""
     credito: float
 
 
 class TrocoResposta(BaseModel):
-    """Resultado da devolucao de troco."""
-    valor_devolvido: float = Field(alias="valorDevolvido")
+    valorDevolvido: float
+    credito: float
+
+
+class PedidoEntrada(BaseModel):
+    produto_id: int
+    acucar: int = Field(ge=0, le=3)
+
+
+class PedidoResposta(BaseModel):
+    id: int
+    produtoId: int
+    produto: str
+    acucar: int
+    preco: float
+    status: str
+    criadoEm: str
+    previsaoTermino: str
+
+
+class PedidoCanceladoResposta(PedidoResposta):
     credito: float
