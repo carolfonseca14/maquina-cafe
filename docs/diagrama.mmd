@@ -1,0 +1,76 @@
+﻿classDiagram
+    direction LR
+
+    class routes_cliente
+    class routes_operador
+    class deps {
+        exigir_operador()
+    }
+
+    class cliente_service {
+        listar_cardapio()
+        obter_status()
+        inserir_credito()
+        devolver_troco()
+    }
+
+    class pedido_service {
+        criar_pedido()
+        consultar_pedido()
+        cancelar_pedido()
+    }
+
+    class maquina_service {
+        sincronizar_preparo()
+    }
+
+    class auth_service {
+        login()
+        validar_token()
+    }
+
+    class operador_service {
+        estoque()
+        reabastecer()
+        alterar_preco()
+        manutencao()
+        limpeza()
+    }
+
+    class relatorio_service {
+        gerar_relatorio()
+    }
+
+    class ProdutoRepository
+    class ReservatorioRepository
+    class MaquinaRepository
+    class PedidoRepository
+    class TokenRepository
+
+    routes_cliente --> cliente_service
+    routes_cliente --> pedido_service
+
+    routes_operador --> deps
+    deps --> auth_service
+    routes_operador --> operador_service
+    routes_operador --> relatorio_service
+
+    cliente_service --> maquina_service
+    pedido_service --> maquina_service
+    operador_service --> maquina_service
+    relatorio_service --> maquina_service
+
+    cliente_service --> ProdutoRepository
+    cliente_service --> ReservatorioRepository
+
+    pedido_service --> PedidoRepository
+    pedido_service --> ReservatorioRepository
+
+    maquina_service --> MaquinaRepository
+    maquina_service --> PedidoRepository
+
+    operador_service --> ReservatorioRepository
+    operador_service --> ProdutoRepository
+
+    relatorio_service --> PedidoRepository
+    auth_service --> TokenRepository
