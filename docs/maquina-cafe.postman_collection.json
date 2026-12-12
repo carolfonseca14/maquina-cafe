@@ -1,0 +1,449 @@
+{
+  "info": {
+    "name": "Máquina de Café",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "pedidoId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Cardápio",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/produtos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produtos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Crédito",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/credito",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "credito"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"valor\": 10\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Cappuccino",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/pedidos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pedidos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"produtoId\": 4,\n  \"acucar\": 2\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"pedidoId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Pedido durante preparo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/pedidos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pedidos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"produtoId\": 1,\n  \"acucar\": 0\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Consultar pedido após 12 segundos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pedidos/{{pedidoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pedidos",
+            "{{pedidoId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Troco",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/troco",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "troco"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Estoque sem token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/operador/estoque",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "operador",
+            "estoque"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/operador/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "operador",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"admin\",\n  \"senha\": \"admin123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set(\"token\", pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Estoque autorizado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/operador/estoque",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "operador",
+            "estoque"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Entrar manutenção",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/operador/manutencao",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "operador",
+            "manutencao"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"acao\": \"entrar\"\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Reabastecer água",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/operador/estoque/reabastecer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "operador",
+            "estoque",
+            "reabastecer"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"item\": \"agua\",\n  \"quantidade\": 40\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Limpeza",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/operador/limpeza",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "operador",
+            "limpeza"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Sair manutenção",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/operador/manutencao",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "operador",
+            "manutencao"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"acao\": \"sair\"\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "14. Alterar preço",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/operador/produtos/1/preco",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "operador",
+            "produtos",
+            "1",
+            "preco"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"preco\": 5.0\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "15. Relatório — ajustar datas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/operador/relatorio?inicio=2026-01-01&fim=2026-12-31",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "operador",
+            "relatorio"
+          ],
+          "query": [
+            {
+              "key": "inicio",
+              "value": "2026-01-01"
+            },
+            {
+              "key": "fim",
+              "value": "2026-12-31"
+            }
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
