@@ -550,8 +550,8 @@ Mais detalhes sobre a arquitetura e as decisões de projeto estão em
 
 ## Integrantes
 
-- **[Carolina Assunção Fonseca - NUSP 15635757]**
-- **[Maria Luiza Silva de Sousa - NUSP 15648803]**
+- **[Carolina Assunção Fonseca]**
+- **[Maria Luiza Silva de Sousa]**
 
 ## Disciplina
 
