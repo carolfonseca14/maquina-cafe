@@ -101,8 +101,6 @@ maquina-cafe/
 └── README.md
 ```
 
-> Os arquivos de documentação são adicionados conforme a conclusão das
-> etapas do projeto.
 
 ## Como executar o projeto
 
@@ -129,7 +127,7 @@ git --version
 ### 2. Clonar o repositório
 
 ```powershell
-git clone [LINK-DO-REPOSITORIO]
+git clone https://github.com/carolfonseca14/maquina-cafe.git
 ```
 
 Entre na pasta criada:
@@ -138,7 +136,6 @@ Entre na pasta criada:
 cd maquina-cafe
 ```
 
-Substitua `[LINK-DO-REPOSITORIO]` pelo endereço do repositório no GitHub.
 
 ### 3. Instalar as dependências
 
@@ -324,14 +321,14 @@ Corpo da requisição:
 
 ```json
 {
-  "produto_id": 4,
+  "produtoId": 4,
   "acucar": 2
 }
 ```
 
 Nesse exemplo:
 
-- `produto_id: 4` identifica o cappuccino;
+- `produtoId: 4` identifica o cappuccino;
 - `acucar: 2` solicita duas porções de açúcar.
 
 Com o preço inicial de R$ 6,50 e crédito inicial de R$ 10,00, o crédito
@@ -344,8 +341,8 @@ GET /status
 O pedido começa com o estado `EM_PREPARO`. Após o tempo previsto, uma
 consulta permite verificar sua conclusão.
 
-> Na implementação atual, o campo de entrada do identificador é
-> `produto_id`. A resposta do pedido apresenta o campo `produtoId`.
+> O campo de entrada do identificador é `produtoId`, conforme o
+> contrato da API e a coleção Postman.
 
 ### 4. Solicitar o troco
 
@@ -506,9 +503,9 @@ http://127.0.0.1:8000
 Após o login bem-sucedido, o token é salvo na variável da coleção para
 uso nas requisições do operador.
 
-> Confira o corpo das requisições da coleção com a documentação em
-> `/docs`. Em particular, a implementação atual recebe `produto_id`
-> para criar pedidos.
+> Os corpos das requisições da coleção seguem o contrato da API. Antes
+> da gravação, confira no Swagger (`/docs`) se os exemplos continuam
+> correspondendo aos schemas exibidos pela versão integrada.
 
 ## Decisões técnicas
 
@@ -546,7 +543,7 @@ Mais detalhes sobre a arquitetura e as decisões de projeto estão em
 
 ## Vídeo de apresentação
 
-**Link:** [preencher com o link do vídeo]
+**Link:** PENDENTE — inserir o link após a gravação do vídeo.
 
 ## Integrantes
 

@@ -2,13 +2,10 @@
 
 ## 1. Identificação da análise
 
-A análise foi realizada em **12 de dezembro de 2026**, considerando como
-versão de referência o commit:
-
-Após essa versão, a codificação dos arquivos foi ajustada para permitir
-a execução completa das análises do Radon. Assim, o commit identifica a
-versão de referência, mas não necessariamente inclui essas alterações
-locais de codificação.
+A análise foi atualizada em **13 de dezembro de 2026**, considerando a
+versão integrada na branch `main`, após a mesclagem dos Pull Requests.
+O hash do commit de referência não foi registrado durante a coleta dos
+resultados e, por isso, não é informado neste relatório.
 
 Os testes foram executados em ambiente Windows, com Python 3.14.7,
 pytest 9.2.0 e pytest-cov 7.1.0.
@@ -29,9 +26,9 @@ Os testes de integração verificam o funcionamento das rotas da API e
 incluem o fluxo completo envolvendo as funcionalidades do cliente e do
 operador.
 
-A cobertura total registrada foi de **97%**, acima do mínimo de 75%
-exigido no projeto. A ferramenta considerou 486 instruções, das quais
-14 não foram cobertas na execução apresentada.
+A cobertura total confirmada na execução mais recente foi de **97%**,
+acima do mínimo de 75% exigido no projeto. A execução considerou 486
+instruções, das quais 14 não foram cobertas.
 
 ### Cobertura por módulo
 
@@ -55,16 +52,20 @@ A cobertura mostra quais trechos foram executados pelos testes, mas não
 garante, por si só, que todos os comportamentos e combinações possíveis
 foram verificados.
 
-Os resultados acima correspondem à execução apresentada antes do ajuste
-de codificação. Recomenda-se executar novamente os testes e a cobertura
-após o ajuste e atualizar os números caso haja alguma diferença.
+A cobertura total de 97% foi confirmada novamente em 13 de dezembro de
+2026, na branch `main`, com a execução de `python -m pytest --cov=app
+--cov-report=term-missing --cov-report=html`. A tabela por módulo acima
+mantém os valores detalhados que haviam sido registrados na coleta
+anterior; a saída detalhada por módulo da nova execução não foi
+arquivada separadamente.
 
 ### Critérios de teste
 
-Foram utilizados testes unitários e de integração, incluindo casos de
-entradas válidas e inválidas, verificação de limites e mudanças de
-estado, além da execução de fluxos que combinam operações do cliente e
-do operador.
+Foram utilizados testes unitários e de integração. A elaboração dos
+casos considerou **partições de equivalência**, separando entradas
+válidas e inválidas, e **análise de valor-limite**, para verificar
+restrições e limites das operações. Também foram verificados mudanças
+de estado e fluxos que combinam operações do cliente e do operador.
 
 Os arquivos de teste estão relacionados às seguintes funcionalidades:
 
@@ -101,9 +102,11 @@ Os principais apontamentos foram:
 - Nome `SessionLocal` fora da convenção indicada pelo Pylint.
 
 O Pylint informou que a nota ficou abaixo do limite configurado de
-**10/10**. Os resultados representam a execução apresentada; não há,
-nesse registro, uma segunda medição que demonstre correções posteriores
-ou permita comparar uma nota antes e depois.
+**10/10**. A nota final registrada foi **9,18/10**. Não foi guardada uma
+medição inicial anterior às alterações; portanto, não é possível
+apresentar uma comparação numérica confiável de antes e depois. Para
+não atribuir ao projeto um resultado que não foi medido, este relatório
+registra a nota final e essa limitação da coleta.
 
 Os avisos devem ser avaliados antes de alterar o código. Por exemplo,
 uma importação sinalizada como não utilizada pode ter uma função na
@@ -161,3 +164,25 @@ também com classificação A.
 
 O índice é uma medida de apoio à avaliação do código e não substitui a
 revisão da arquitetura, das regras de negócio e dos testes.
+
+## 6. Pontos de melhoria
+
+Com base nos resultados coletados, ficam registrados os seguintes
+pontos para uma evolução futura do projeto:
+
+- Avaliar a cobertura de `app/database.py` (64%), `app/relogio.py`
+  (67%) e `app/main.py` (76%), priorizando testes para os trechos ainda
+  não exercitados quando fizer sentido para o escopo.
+- Revisar os apontamentos do Pylint, especialmente docstrings,
+  tamanho de linhas, importações e convenções de nomenclatura, sempre
+  verificando o impacto antes de alterar código de inicialização.
+- Avaliar a complexidade de `criar_pedido` (complexidade 9) e
+  `reabastecer` (complexidade 7), mantendo as regras de negócio claras
+  caso essas funções sejam ampliadas.
+- Acompanhar o aviso de depreciação relacionado ao `httpx`/`TestClient`
+  e atualizar dependências ou configuração quando houver uma solução
+  compatível com as versões utilizadas.
+
+Esses itens são oportunidades de evolução identificadas pela análise;
+não representam falhas que tenham impedido a execução atual. Os
+resultados registrados foram de 79 testes aprovados e 97% de cobertura.
